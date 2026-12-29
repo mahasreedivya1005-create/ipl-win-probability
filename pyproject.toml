@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipl-win-probability"
+version = "0.1.0"
+description = "Ball-by-ball T20 win probability with two XGBoost models, leak-free match-level evaluation and a replay dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mahasree Divya" }]
+keywords = ["cricket", "t20", "win-probability", "xgboost", "sports-analytics"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.6",
+    "xgboost>=2.0",
+    "typer>=0.9",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30", "matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+iplwp = "iplwp.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
